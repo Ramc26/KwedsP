@@ -475,18 +475,14 @@ $(function () {
     var images = (d.images && d.images.gallery) || [];
     var $inner = $("#galleryInner").empty();
     images.forEach(function (src, i) {
-      var $item = $(
+      var url = assetUrl(src);
+      $inner.append(
         '<div class="carousel-item ' + (i === 0 ? "active" : "") + '">' +
-          '<img src="' + assetUrl(src) + '" alt="Celebration moment ' + (i + 1) + '" loading="lazy">' +
-        "</div>"
+          '<div class="gallery-slide">' +
+          '<img class="is-lightbox" src="' + url + '" data-full-src="' + url + '"' +
+          ' alt="Celebration moment ' + (i + 1) + '" loading="lazy">' +
+          "</div></div>"
       );
-      var $img = $item.find("img");
-      $img.on("load", function () {
-        if (this.naturalWidth && this.naturalHeight) {
-          this.style.aspectRatio = this.naturalWidth + " / " + this.naturalHeight;
-        }
-      });
-      $inner.append($item);
     });
   }
 
@@ -688,7 +684,10 @@ $(function () {
       $img.attr("src", "").attr("alt", "");
     }
 
-    $(document).on("click", ".venue-card-photo.is-lightbox, .family-photo.is-lightbox", function () {
+    $(document).on(
+      "click",
+      ".venue-card-photo.is-lightbox, .family-photo.is-lightbox, .gallery-section .gallery-slide img.is-lightbox",
+      function () {
       var src = $(this).attr("data-full-src");
       if (!src && $(this).css("background-image")) {
         var m = $(this).css("background-image").match(/url\(["']?(.+?)["']?\)/);

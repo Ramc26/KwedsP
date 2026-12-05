@@ -1696,16 +1696,30 @@ button.family-photo {
   background: rgba(74, 18, 28, 0.06);
 }
 
-.gallery-section .carousel-item {
+.gallery-section .carousel-inner {
+  overflow: hidden;
+}
+
+/* Frame lives inside .carousel-item so we don’t override Bootstrap’s display:none on slides */
+.gallery-section .gallery-slide {
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: rgba(74, 18, 28, 0.08);
 }
 
-.gallery-section .carousel-item img {
+.gallery-section .gallery-slide img {
   display: block;
   width: 100%;
-  height: auto;
-  object-fit: cover;
+  height: 100%;
+  object-fit: contain;
   object-position: center;
+}
+
+.gallery-section .gallery-slide img.is-lightbox {
+  cursor: zoom-in;
 }
 
 .carousel-control-prev-icon,
